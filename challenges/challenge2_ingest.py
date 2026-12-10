@@ -12,10 +12,15 @@ def ingest() -> None:
     with the same columns and rows as the source tables.
     """
 
-    s3().create_bucket(Bucket="raw")
-    
+    bucket = s3().create_bucket(Bucket="raw")
 
-    raise NotImplementedError("TODO")
+    for table in ["users", "events"]:
+        dataframe = query(f"SELECT * FROM {table}")
+
+        upload_parquet(dataframe, "raw", f"{table}.parquet")
+
+    
+    #raise NotImplementedError("TODO")
 
 
 if __name__ == "__main__":
