@@ -14,9 +14,7 @@ Hoy no vas a montar un clúster. Vas a construir, con infraestructura de verdad,
 
 ## 0 · Arranque (5 min)
 
-**Mientras se hace el setup de Codespaces o de Docker:** lee el historial de commits del repo. Después, avisa en clase de que lo has hecho y de qué te ha llamado la atención.
-
-**Opción A (recomendada): GitHub Codespaces.** Haz **Fork → Create fork** o **Use this template → Create a new repository**. Si usas la plantilla, tu copia no trae el historial de commits: léelo en el [repo original](https://github.com/RicardoGuzmanVelasco/bda-reto-reservia/commits). Después, en tu copia, **Code → Codespaces → Create codespace**. Espera 1-2 min, hasta que veas una terminal con el prompt.
+**Opción A (recomendada): GitHub Codespaces.** Haz **Fork → Create fork** o **Use this template → Create a new repository**. Si usas la plantilla, tu copia no trae el historial de commits: léelo en el [repo original](https://github.com/RicardoGuzmanVelasco/bda-reto-reservia/commits). Después, en tu copia, **Code → Codespaces → Create codespace**. Espera 1-2 min, hasta que veas una terminal con el prompt. **Mientras esperas:** lee el historial de commits del repo. Después, avisa en clase de que lo has hecho y de qué te ha llamado la atención.
 
 Comprueba que el setup ha terminado. En la terminal, ejecuta:
 
@@ -34,6 +32,8 @@ docker compose up -d
 docker compose exec workspace bash
 pip install -r requirements.txt && python -m company.seed
 ```
+
+**Mientras Docker hace el setup:** lee el historial de commits del repo. Después, avisa en clase de que lo has hecho y de qué te ha llamado la atención.
 
 **El entorno**
 

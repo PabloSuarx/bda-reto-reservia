@@ -14,13 +14,11 @@ Today you do not install a cluster. You make the path **from raw data to a decis
 
 ## 0 · Start (5 min)
 
-**While Codespaces or Docker does the setup:** read the commit history of this repository. Then tell the class that you did it, and what you think is interesting or strange in it.
-
 **Option A (recommended): GitHub Codespaces.**
 
 1. Click **Fork → Create fork**. You can also click **Use this template → Create a new repository**. A copy from the template does not have the commit history: read the history in the [original repository](https://github.com/RicardoGuzmanVelasco/bda-reto-reservia/commits).
 2. In your copy, click **Code → Codespaces → Create codespace**.
-3. Wait 1–2 minutes, until you see a terminal with a prompt.
+3. Wait 1–2 minutes, until you see a terminal with a prompt. **While you wait:** read the commit history of the repository. Then tell the class that you did it, and what you think is interesting or strange in it.
 4. Make sure that the setup is complete. In the terminal, run:
 
    ```bash
@@ -37,6 +35,8 @@ docker compose up -d
 docker compose exec workspace bash
 pip install -r requirements.txt && python -m company.seed
 ```
+
+**While Docker does the setup:** read the commit history of the repository. Then tell the class that you did it, and what you think is interesting or strange in it.
 
 **The environment**
 
