@@ -14,6 +14,8 @@ Today you do not install a cluster. You make the path **from raw data to a decis
 
 ## 0 · Start (5 min)
 
+**While Codespaces or Docker does the setup:** read the commit history of this repository. Then tell the class that you did it, and what you think is interesting or strange in it.
+
 **Option A (recommended): GitHub Codespaces.**
 
 1. Click the green button **Use this template → Create a new repository** (or *Fork*).
