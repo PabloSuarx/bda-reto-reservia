@@ -11,6 +11,10 @@ def ingest() -> None:
     It must write  raw/users.parquet  and  raw/events.parquet,
     with the same columns and rows as the source tables.
     """
+
+    s3().create_bucket(Bucket="raw")
+    
+
     raise NotImplementedError("TODO")
 
 

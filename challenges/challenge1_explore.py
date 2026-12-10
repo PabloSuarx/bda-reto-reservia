@@ -18,3 +18,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# Events are in UTC, so perhaps not in the timezone of the actual event.
+# Payload is saved as a string, it is a json/dictinary by the look of it
