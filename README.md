@@ -2,7 +2,7 @@
 
 🇪🇸 [Versión en castellano](LEEME.md)
 
-It is Monday morning. You are the new **data engineer** at **Reservia**. Reservia is a booking app with a subscription (mobile and web, approximately 2,000 customers). The management team gives you this message:
+It is Monday morning. You are the new **data engineer** at **Reservia**. Reservia is a booking app with a subscription (mobile and web, approximately 2,000 customers). Reservia has teams in Asia, Europe and America. It is morning in Europe now, and the management team saw a problem at the start of their working day. Thus the task is yours. The management team gives you this message:
 
 > "Our customers are leaving. I want a monthly report of cancellations. You must trust it before you show it to me."
 

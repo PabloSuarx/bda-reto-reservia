@@ -2,7 +2,7 @@
 
 🇬🇧 [English version](README.md)
 
-Es lunes por la mañana. Acabas de entrar como **ingeniero/a de datos** en **Reservia**, una app de reservas por suscripción (móvil + web, ~2.000 clientes). Dirección te recibe con una frase:
+Es lunes por la mañana. Acabas de entrar como **ingeniero/a de datos** en **Reservia**, una app de reservas por suscripción (móvil + web, ~2.000 clientes) con equipos repartidos por Asia, Europa y América. Te ha tocado a ti porque en Europa es por la mañana y Dirección ha visto el problema nada más empezar la jornada. Te recibe con una frase:
 
 > «Se nos está yendo la gente. Quiero un informe mensual de bajas y que me lo creas tú antes de enseñármelo a mí.»
 
