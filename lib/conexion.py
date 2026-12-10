@@ -38,9 +38,9 @@ def s3():
     """Cliente S3 apuntando a MinIO."""
     return boto3.client(
         "s3",
-        endpoint_url=os.environ.get("S3_ENDPOINT", "http://almacen:9000"),
+        endpoint_url=os.environ.get("S3_ENDPOINT", "http://storage:9000"),
         aws_access_key_id=os.environ.get("S3_KEY", "reservia"),
-        aws_secret_access_key=os.environ.get("S3_SECRET", "reservia-secreto"),
+        aws_secret_access_key=os.environ.get("S3_SECRET", "reservia-secret"),
         region_name="us-east-1",
         config=Config(signature_version="s3v4"),
     )

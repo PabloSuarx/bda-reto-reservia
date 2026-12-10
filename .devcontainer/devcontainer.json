@@ -1,10 +1,10 @@
 {
-  "name": "Reservia · reto de datos",
+  "name": "Reservia · data challenge",
   "dockerComposeFile": ["../docker-compose.yml"],
-  "service": "entorno",
+  "service": "workspace",
   "workspaceFolder": "/workspace",
   "forwardPorts": [9001],
-  "portsAttributes": { "9001": { "label": "Consola del almacén (S3)" } },
+  "portsAttributes": { "9001": { "label": "Object storage console (S3)" } },
   "postCreateCommand": "pip install -q -r requirements.txt && python -m empresa.sembrar",
   "customizations": {
     "vscode": { "extensions": ["ms-python.python"] }

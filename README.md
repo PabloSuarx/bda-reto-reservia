@@ -18,7 +18,7 @@ Hoy no vas a montar un clúster. Vas a construir, con infraestructura de verdad,
 
 ```bash
 docker compose up -d
-docker compose exec entorno bash
+docker compose exec workspace bash
 pip install -r requirements.txt && python -m empresa.sembrar
 ```
 
@@ -27,8 +27,8 @@ pip install -r requirements.txt && python -m empresa.sembrar
 | Servicio | Qué es | Cómo se llega |
 |---|---|---|
 | `postgres` | La base de datos de la aplicación (la «producción» de Reservia) | desde Python: `lib.conexion` |
-| `almacen` | Almacén de objetos compatible con S3, para el lago de datos | consola web en el puerto **9001** (usuario `reservia`, clave `reservia-secreto`) |
-| `entorno` | Tu terminal, con Python 3.12 y las librerías (`polars`, `psycopg`, `boto3`) | donde ejecutas todo |
+| `storage` | Almacén de objetos compatible con S3, para el lago de datos | consola web en el puerto **9001** (usuario `reservia`, clave `reservia-secret`) |
+| `workspace` | Tu terminal, con Python 3.12 y las librerías (`polars`, `psycopg`, `boto3`) | donde ejecutas todo |
 
 **Reglas del juego**
 - Trabajas en `retos/` y en los ficheros de respuestas. La carpeta `empresa/` **es la empresa, no el reto**: no la toques.
