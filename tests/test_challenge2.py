@@ -1,4 +1,13 @@
+import pytest
+
+from challenges.challenge2_ingest import ingest
 from lib.connection import buckets, read_parquet
+
+
+@pytest.fixture(scope="module", autouse=True)
+def run_ingest():
+    ingest()  # run it two times: it must not fail the second time
+    ingest()
 
 
 def test_bucket():
