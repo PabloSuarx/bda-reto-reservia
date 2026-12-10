@@ -18,11 +18,11 @@ Today you do not install a cluster. You make the path **from raw data to a decis
 
 **Option A (recommended): GitHub Codespaces.**
 
-1. Click the green button **Use this template → Create a new repository** (or *Fork*).
-2. Click **Code → Codespaces → Create codespace**.
+1. Click **Fork → Create fork**. Do not use a template: a copy from a template does not have the commit history.
+2. In your fork, click **Code → Codespaces → Create codespace**.
 3. Wait 1–2 minutes. When the setup is complete, the terminal shows `Reservia is ready: …`.
 
-**Option B: on your computer** (Docker with Compose):
+**Option B: on your computer** (Docker with Compose). Make a fork, clone it, and then run:
 
 ```bash
 docker compose up -d

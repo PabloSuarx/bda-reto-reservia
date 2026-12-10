@@ -16,9 +16,9 @@ Hoy no vas a montar un clúster. Vas a construir, con infraestructura de verdad,
 
 **Mientras se hace el setup de Codespaces o de Docker:** lee el historial de commits del repo. Después, avisa en clase de que lo has hecho y de qué te ha llamado la atención.
 
-**Opción A (recomendada): GitHub Codespaces.** Botón verde **Use this template → Create a new repository** (o *Fork*), luego **Code → Codespaces → Create codespace**. Espera a que termine de construir (1-2 min): la terminal acabará mostrando `Reservia is ready: …`.
+**Opción A (recomendada): GitHub Codespaces.** Haz **Fork → Create fork** (no uses la plantilla: la copia desde plantilla no trae el historial de commits) y, en tu fork, **Code → Codespaces → Create codespace**. Espera a que termine de construir (1-2 min): la terminal acabará mostrando `Reservia is ready: …`.
 
-**Opción B: en tu máquina** (Docker con Compose):
+**Opción B: en tu máquina** (Docker con Compose). Haz un fork, clónalo y ejecuta:
 
 ```bash
 docker compose up -d
