@@ -1,4 +1,4 @@
-"""Conexiones ya configuradas. No hace falta tocar nada aquí."""
+"""Ready-made connections. You do not need to change this file."""
 from __future__ import annotations
 
 import io
@@ -12,7 +12,7 @@ from botocore.client import Config
 
 
 def pg() -> psycopg.Connection:
-    """Conexión a la base de datos de la aplicación (Postgres)."""
+    """Connection to the application database (Postgres)."""
     return psycopg.connect(
         host=os.environ.get("PGHOST", "postgres"),
         user=os.environ.get("PGUSER", "reservia"),
@@ -22,20 +22,20 @@ def pg() -> psycopg.Connection:
     )
 
 
-def leer(sql: str, params=None) -> pl.DataFrame:
-    """Ejecuta una consulta y devuelve un DataFrame de polars (jsonb llega como texto)."""
+def query(sql: str, params=None) -> pl.DataFrame:
+    """Run a query and return a polars DataFrame (jsonb comes back as text)."""
     with pg() as con, con.cursor() as cur:
         cur.execute(sql, params)
-        columnas = [d.name for d in cur.description]
-        filas = [
-            [json.dumps(v) if isinstance(v, (dict, list)) else v for v in fila]
-            for fila in cur.fetchall()
+        columns = [d.name for d in cur.description]
+        rows = [
+            [json.dumps(v) if isinstance(v, (dict, list)) else v for v in row]
+            for row in cur.fetchall()
         ]
-    return pl.DataFrame(filas, schema=columnas, orient="row", infer_schema_length=None)
+    return pl.DataFrame(rows, schema=columns, orient="row", infer_schema_length=None)
 
 
 def s3():
-    """Cliente S3 apuntando a MinIO."""
+    """S3 client for the object storage."""
     return boto3.client(
         "s3",
         endpoint_url=os.environ.get("S3_ENDPOINT", "http://storage:9000"),
@@ -46,19 +46,19 @@ def s3():
     )
 
 
-def subir_parquet(df: pl.DataFrame, bucket: str, clave: str) -> None:
+def upload_parquet(df: pl.DataFrame, bucket: str, key: str) -> None:
     buffer = io.BytesIO()
     df.write_parquet(buffer)
-    s3().put_object(Bucket=bucket, Key=clave, Body=buffer.getvalue())
+    s3().put_object(Bucket=bucket, Key=key, Body=buffer.getvalue())
 
 
-def leer_parquet(bucket: str, clave: str) -> pl.DataFrame:
-    cuerpo = s3().get_object(Bucket=bucket, Key=clave)["Body"].read()
-    return pl.read_parquet(io.BytesIO(cuerpo))
+def read_parquet(bucket: str, key: str) -> pl.DataFrame:
+    body = s3().get_object(Bucket=bucket, Key=key)["Body"].read()
+    return pl.read_parquet(io.BytesIO(body))
 
 
-def subir_texto(texto: str, bucket: str, clave: str) -> None:
-    s3().put_object(Bucket=bucket, Key=clave, Body=texto.encode())
+def upload_text(text: str, bucket: str, key: str) -> None:
+    s3().put_object(Bucket=bucket, Key=key, Body=text.encode())
 
 
 def buckets() -> list[str]:

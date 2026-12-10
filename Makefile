@@ -1,13 +1,13 @@
-.PHONY: check reto release reset
+.PHONY: check challenge release reset
 
-check:            ## todos los tests
+check:            ## all tests
 	pytest
 
-reto:             ## un reto: make reto N=3
-	pytest tests/test_reto$(N)*.py
+challenge:        ## one challenge: make challenge N=3
+	pytest tests/test_challenge$(N)*.py
 
-release:          ## la empresa publica la nueva versión de la app
-	python -m empresa.release
+release:          ## the company releases the new version of the app
+	python -m company.release
 
-reset:            ## vuelve a dejar la empresa como el primer día
-	python -m empresa.sembrar --reset
+reset:            ## put the company back to day one
+	python -m company.seed --reset

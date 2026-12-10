@@ -1,36 +1,35 @@
+from datetime import datetime
+
 import polars as pl
 import pytest
 
-from lib.conexion import leer
-
-FRONTERA = "2026-12-01"
+from lib.connection import query
 
 
 @pytest.fixture(scope="session")
-def usuarios():
-    return leer("select * from usuarios order by id")
+def users():
+    return query("select * from users order by id")
 
 
 @pytest.fixture(scope="session")
-def eventos():
-    return leer("select * from eventos order by id")
+def events():
+    return query("select * from events order by id")
 
 
 @pytest.fixture(scope="session")
-def version_nueva_publicada(eventos):
-    return eventos.height > antes_de_diciembre(eventos).height
+def new_version_released(events):
+    return events.height > before_december(events).height
 
 
-def antes_de_diciembre(eventos):
-    from datetime import datetime
-    return eventos.filter(pl.col("ts") < pl.lit(datetime(2026, 12, 1)).dt.replace_time_zone("UTC"))
+def before_december(events):
+    return events.filter(pl.col("ts") < pl.lit(datetime(2026, 12, 1)).dt.replace_time_zone("UTC"))
 
 
-def limpieza_de_referencia(eventos, usuarios):
-    """Limpieza mínima de los propios tests (independiente de la tuya)."""
-    qa = usuarios.filter(pl.col("email").str.ends_with("@reservia.test"))["id"]
+def reference_clean(events, users):
+    """Minimal cleaning done by the tests (independent from yours)."""
+    qa = users.filter(pl.col("email").str.ends_with("@reservia.test"))["id"]
     return (
-        eventos.filter(~pl.col("usuario_id").is_in(qa))
+        events.filter(~pl.col("user_id").is_in(qa))
         .with_columns(pl.col("payload").str.json_path_match("$.event_id").alias("event_id"))
         .unique(subset="event_id", keep="first", maintain_order=True)
     )

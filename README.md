@@ -12,28 +12,28 @@ Hoy no vas a montar un clúster. Vas a construir, con infraestructura de verdad,
 
 ## 0 · Arranque (5 min)
 
-**Opción A (recomendada): GitHub Codespaces.** Botón verde **Use this template → Create a new repository** (o *Fork*), luego **Code → Codespaces → Create codespace**. Espera a que termine de construir (1-2 min): la terminal acabará mostrando `Reservia lista: …`.
+**Opción A (recomendada): GitHub Codespaces.** Botón verde **Use this template → Create a new repository** (o *Fork*), luego **Code → Codespaces → Create codespace**. Espera a que termine de construir (1-2 min): la terminal acabará mostrando `Reservia is ready: …`.
 
 **Opción B: en tu máquina** (Docker con Compose):
 
 ```bash
 docker compose up -d
 docker compose exec workspace bash
-pip install -r requirements.txt && python -m empresa.sembrar
+pip install -r requirements.txt && python -m company.seed
 ```
 
 **El entorno**
 
 | Servicio | Qué es | Cómo se llega |
 |---|---|---|
-| `postgres` | La base de datos de la aplicación (la «producción» de Reservia) | desde Python: `lib.conexion` |
+| `postgres` | La base de datos de la aplicación (la «producción» de Reservia) | desde Python: `lib.connection` |
 | `storage` | Almacén de objetos compatible con S3, para el lago de datos | consola web en el puerto **9001** (usuario `reservia`, clave `reservia-secret`) |
 | `workspace` | Tu terminal, con Python 3.12 y las librerías (`polars`, `psycopg`, `boto3`) | donde ejecutas todo |
 
 **Reglas del juego**
-- Trabajas en `retos/` y en los ficheros de respuestas. La carpeta `empresa/` **es la empresa, no el reto**: no la toques.
-- `lib/conexion.py` ya trae lo necesario: `leer("select …")` (devuelve un DataFrame de polars), `s3()`, `subir_parquet(df, bucket, clave)` y `leer_parquet(bucket, clave)`.
-- `make check` ejecuta todos los tests; `make reto N=3` solo los del reto 3. **Los tests son tu «hecho»**: cuando pasan, has acabado ese reto.
+- Trabajas en `challenges/` y en los ficheros de respuestas. La carpeta `company/` **es la empresa, no el reto**: no la toques.
+- `lib/connection.py` ya trae lo necesario: `query("select …")` (devuelve un DataFrame de polars), `s3()`, `upload_parquet(df, bucket, key)` y `read_parquet(bucket, key)`.
+- `make check` ejecuta todos los tests; `make challenge N=3` solo los del reto 3. **Los tests son tu «hecho»**: cuando pasan, has acabado ese reto.
 
 ---
 
@@ -42,14 +42,14 @@ pip install -r requirements.txt && python -m empresa.sembrar
 Antes de tocar nada, mira qué hay.
 
 1. Averigua cuántos **usuarios** hay, qué **planes** existen y la fecha del **primer evento** registrado.
-2. Rellena `respuestas.json`.
+2. Rellena `answers.json`.
 3. Apunta (en un papel o en un fichero) **todo lo que te llame la atención**. Lo vas a necesitar.
 
-Ejecuta con `python -m retos.reto1_explorar` · Tests: `make reto N=1`
+Ejecuta con `python -m challenges.challenge1_explore` · Tests: `make challenge N=1`
 
 <details><summary>Pista</summary>
 
-Mira las columnas de las dos tablas, y para `eventos` también los valores distintos de `tipo` y cómo es el `payload` (un JSON en texto).
+Mira las columnas de las dos tablas, y para `events` también los valores distintos de `event_type` y cómo es el `payload` (un JSON en texto).
 </details>
 
 ---
@@ -58,16 +58,16 @@ Mira las columnas de las dos tablas, y para `eventos` también los valores disti
 
 Nadie hace análisis encima de la base de datos de producción. Tu primer trabajo es **sacar los datos tal cual** y guardarlos en el almacén, en un formato pensado para analizar.
 
-Implementa `ingestar()` en `retos/reto2_ingesta.py` para que deje:
+Implementa `ingest()` en `challenges/challenge2_ingest.py` para que deje:
 
-- `raw/usuarios.parquet`
-- `raw/eventos.parquet`
+- `raw/users.parquet`
+- `raw/events.parquet`
 
 El bucket `raw` **todavía no existe**. Créalo tú (desde la consola web o desde Python) y comprueba el resultado en la consola.
 
 «Tal cual» significa tal cual: ni filtros ni arreglos. Eso viene después.
 
-Tests: `make reto N=2`
+Tests: `make challenge N=2`
 
 <details><summary>Pista</summary>
 
@@ -84,14 +84,14 @@ Dirección quiere **el churn mensual**. Esta es la definición acordada con prod
 - **Base** del mes: clientes reales dados de alta *antes del día 1* del mes y que *no* se hubieran dado de baja antes de ese día.
 - **Churn** del mes = bajas del mes / base del mes.
 
-Implementa en `retos/reto3_limpiar.py`:
+Implementa en `challenges/challenge3_clean.py`:
 
-1. `limpiar(eventos, usuarios)`: devuelve solo los eventos en los que puedes confiar.
-2. `churn_mensual(eventos, usuarios)`: una fila por mes con las columnas `mes` (`'AAAA-MM'`), `base`, `bajas` y `tasa`.
+1. `clean(events, users)`: devuelve solo los eventos en los que puedes confiar.
+2. `monthly_churn(events, users)`: una fila por mes con las columnas `month` (`'YYYY-MM'`), `base`, `churned` y `rate`.
 
-Antes de calcular nada, **desconfía de los datos**: apunta en `DEFINICION.md` qué problemas has encontrado y qué has hecho con cada uno.
+Antes de calcular nada, **desconfía de los datos**: apunta en `DEFINITION.md` qué problemas has encontrado y qué has hecho con cada uno.
 
-Tests: `make reto N=3`
+Tests: `make challenge N=3`
 
 <details><summary>Pista 1</summary>
 
@@ -106,16 +106,16 @@ Si una cifra te sale demasiado redonda, demasiado alta o demasiado buena, busca 
 
 ## Reto 4 · Un solo comando (10 min)
 
-Si el informe depende de que te acuerdes de ejecutar cinco cosas en orden, no es un informe: es una tarde. En `retos/reto4_pipeline.py` el esqueleto ya hace la ingesta y la lectura. Completa el `TODO`:
+Si el informe depende de que te acuerdes de ejecutar cinco cosas en orden, no es un informe: es una tarde. En `challenges/challenge4_pipeline.py` el esqueleto ya hace la ingesta y la lectura. Completa el `TODO`:
 
 **limpiar → comprobar → churn → guardar → informe**
 
-- Guarda en el bucket `clean` (créalo): `eventos.parquet` y `churn_mensual.parquet`.
-- Escribe `informe.md` con la tabla del churn mensual.
+- Guarda en el bucket `clean` (créalo): `events.parquet` y `monthly_churn.parquet`.
+- Escribe `report.md` con la tabla del churn mensual.
 
-(`comprobar` es del reto 5; de momento no hace nada.)
+(`check` es del reto 5; de momento no hace nada.)
 
-Ejecuta con `python -m retos.reto4_pipeline` · Tests: `make reto N=4`
+Ejecuta con `python -m challenges.challenge4_pipeline` · Tests: `make challenge N=4`
 
 ---
 
@@ -133,9 +133,9 @@ Vuelve a ejecutar tu pipeline completo y **mira el informe**. Piensa en cómo re
 
 Ahora tienes dos trabajos:
 
-**5a · El guardián** (`retos/reto5_calidad.py`). Implementa `comprobar(eventos)`, que recibe los eventos ya limpios. Con datos sanos no hace nada; si algo no cuadra, **lanza una excepción cuyo mensaje explique qué ha pasado**. Tu pipeline debe pararse con un error claro antes que publicar un número falso.
+**5a · El guardián** (`challenges/challenge5_quality.py`). Implementa `check(events)`, que recibe los eventos ya limpios. Con datos sanos no hace nada; si algo no cuadra, **lanza una excepción cuyo mensaje explique qué ha pasado**. Tu pipeline debe pararse con un error claro antes que publicar un número falso.
 
-**5b · El arreglo.** Haz que el pipeline vuelva a funcionar con la versión 4.0 sin perder el histórico anterior. Tests: `make reto N=5` y `make reto N=6`.
+**5b · El arreglo.** Haz que el pipeline vuelva a funcionar con la versión 4.0 sin perder el histórico anterior. Tests: `make challenge N=5` y `make challenge N=6`.
 
 <details><summary>Pista</summary>
 
