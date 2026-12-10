@@ -18,11 +18,11 @@ Today you do not install a cluster. You make the path **from raw data to a decis
 
 **Option A (recommended): GitHub Codespaces.**
 
-1. Click **Fork → Create fork**. Do not use a template: a copy from a template does not have the commit history.
-2. In your fork, click **Code → Codespaces → Create codespace**.
+1. Click **Fork → Create fork**. You can also click **Use this template → Create a new repository**. A copy from the template does not have the commit history: read the history in the [original repository](https://github.com/RicardoGuzmanVelasco/bda-reto-reservia/commits).
+2. In your copy, click **Code → Codespaces → Create codespace**.
 3. Wait 1–2 minutes. When the setup is complete, the terminal shows `Reservia is ready: …`.
 
-**Option B: on your computer** (Docker with Compose). Make a fork, clone it, and then run:
+**Option B: on your computer** (Docker with Compose). Make a fork or a copy from the template, clone it, and then run:
 
 ```bash
 docker compose up -d
