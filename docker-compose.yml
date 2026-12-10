@@ -1,0 +1,40 @@
+services:
+  entorno:
+    image: mcr.microsoft.com/devcontainers/python:1-3.12
+    volumes:
+      - .:/workspace:cached
+    working_dir: /workspace
+    command: sleep infinity
+    environment:
+      PGHOST: postgres
+      PGUSER: reservia
+      PGPASSWORD: reservia
+      PGDATABASE: reservia
+      S3_ENDPOINT: http://almacen:9000
+      S3_KEY: reservia
+      S3_SECRET: reservia-secreto
+    depends_on:
+      postgres:
+        condition: service_healthy
+      almacen:
+        condition: service_started
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: reservia
+      POSTGRES_PASSWORD: reservia
+      POSTGRES_DB: reservia
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reservia"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  almacen:
+    image: rustfs/rustfs:1.0.7
+    environment:
+      RUSTFS_ACCESS_KEY: reservia
+      RUSTFS_SECRET_KEY: reservia-secreto
+    ports:
+      - "9001:9001"
