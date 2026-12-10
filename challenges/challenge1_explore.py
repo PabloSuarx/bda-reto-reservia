@@ -14,9 +14,7 @@ def main() -> None:
 
     print("Plan types", query("SELECT DISTINCT plan FROM users"))
 
-#    print("first event", query("SELECT * FROM users"))
-#    print("events", query("SELECT * FROM events"))
-
+    print("First event:", query("SELECT * FROM events LIMIT 1"))
 
 if __name__ == "__main__":
     main()
