@@ -16,7 +16,16 @@ Hoy no vas a montar un clúster. Vas a construir, con infraestructura de verdad,
 
 **Mientras se hace el setup de Codespaces o de Docker:** lee el historial de commits del repo. Después, avisa en clase de que lo has hecho y de qué te ha llamado la atención.
 
-**Opción A (recomendada): GitHub Codespaces.** Haz **Fork → Create fork** o **Use this template → Create a new repository**. Si usas la plantilla, tu copia no trae el historial de commits: léelo en el [repo original](https://github.com/RicardoGuzmanVelasco/bda-reto-reservia/commits). Después, en tu copia, **Code → Codespaces → Create codespace**. Espera a que termine de construir (1-2 min): la terminal acabará mostrando `Reservia is ready: …`.
+**Opción A (recomendada): GitHub Codespaces.** Haz **Fork → Create fork** o **Use this template → Create a new repository**. Si usas la plantilla, tu copia no trae el historial de commits: léelo en el [repo original](https://github.com/RicardoGuzmanVelasco/bda-reto-reservia/commits). Después, en tu copia, **Code → Codespaces → Create codespace**. Espera 1-2 min, hasta que veas una terminal con el prompt.
+
+Comprueba que el setup ha terminado. En la terminal, ejecuta:
+
+```bash
+python -m company.seed
+```
+
+- Si ves `The company is already running.` o `Reservia is ready: …`, está listo.
+- Si ves `ModuleNotFoundError`, aún no ha terminado. Espera un minuto y repite. Si sigue fallando, abre la paleta de comandos (Ctrl+Shift+P o Cmd+Shift+P), ejecuta **Codespaces: View Creation Log** y avisa al profesor.
 
 **Opción B: en tu máquina** (Docker con Compose). Haz un fork o una copia desde la plantilla, clónalo y ejecuta:
 

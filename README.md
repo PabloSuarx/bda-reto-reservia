@@ -20,7 +20,15 @@ Today you do not install a cluster. You make the path **from raw data to a decis
 
 1. Click **Fork → Create fork**. You can also click **Use this template → Create a new repository**. A copy from the template does not have the commit history: read the history in the [original repository](https://github.com/RicardoGuzmanVelasco/bda-reto-reservia/commits).
 2. In your copy, click **Code → Codespaces → Create codespace**.
-3. Wait 1–2 minutes. When the setup is complete, the terminal shows `Reservia is ready: …`.
+3. Wait 1–2 minutes, until you see a terminal with a prompt.
+4. Make sure that the setup is complete. In the terminal, run:
+
+   ```bash
+   python -m company.seed
+   ```
+
+   - If you see `The company is already running.` or `Reservia is ready: …`, the setup is complete.
+   - If you see `ModuleNotFoundError`, the setup is not complete. Wait 1 minute and run the command again. If the error stays, open the Command Palette (Ctrl+Shift+P or Cmd+Shift+P), run **Codespaces: View Creation Log**, and tell the teacher.
 
 **Option B: on your computer** (Docker with Compose). Make a fork or a copy from the template, clone it, and then run:
 
